@@ -1,4 +1,6 @@
-streamlit
+fastapi
+uvicorn
+python-multipart
 pypdf
 langchain-text-splitters
 sentence-transformers

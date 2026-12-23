@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyAI</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand"><i class="ti ti-book-2" aria-hidden="true"></i> StudyAI</div>
+
+    <div class="file-chip" id="fileChip" hidden>
+      <i class="ti ti-file" aria-hidden="true"></i>
+      <span id="fileName"></span>
+      <i class="ti ti-circle-check ok" id="fileOk" aria-hidden="true"></i>
+    </div>
+
+    <button class="btn" id="uploadBtn" type="button">
+      <i class="ti ti-upload" aria-hidden="true"></i> Upload PDF
+    </button>
+    <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden>
+  </header>
+
+  <main class="layout">
+
+    <!-- LEFT: PDF viewer (or drop zone before upload) -->
+    <section class="viewer" id="viewer" aria-label="PDF viewer">
+      <div class="dropzone" id="dropzone">
+        <i class="ti ti-cloud-upload big" aria-hidden="true"></i>
+        <h2>Drop your PDF here</h2>
+        <p>or choose a file from your computer</p>
+        <button class="btn" id="chooseBtn" type="button">Choose PDF</button>
+        <p class="status" id="uploadStatus" role="status"></p>
+      </div>
+      <iframe id="pdfFrame" title="Your PDF" hidden></iframe>
+    </section>
+
+    <!-- RIGHT: Ask / Notes / MCQ -->
+    <section class="panel" aria-label="Study tools">
+      <div class="tabs" role="tablist">
+        <button class="tab active" role="tab" id="tab-ask" aria-selected="true" aria-controls="pane-ask" data-pane="ask"><i class="ti ti-message" aria-hidden="true"></i> Ask</button>
+        <button class="tab" role="tab" id="tab-notes" aria-selected="false" aria-controls="pane-notes" data-pane="notes"><i class="ti ti-notes" aria-hidden="true"></i> Notes</button>
+        <button class="tab" role="tab" id="tab-mcq" aria-selected="false" aria-controls="pane-mcq" data-pane="mcq"><i class="ti ti-checklist" aria-hidden="true"></i> MCQ</button>
+      </div>
+
+      <div class="range" id="rangeBar" hidden>
+        <label for="pageStart">Pages</label>
+        <input type="number" id="pageStart" min="1" value="1" inputmode="numeric">
+        <span>to</span>
+        <input type="number" id="pageEnd" min="1" value="1" inputmode="numeric" aria-label="Last page">
+        <span class="of" id="pageTotal"></span>
+      </div>
+
+      <div class="locked" id="locked">
+        <i class="ti ti-sparkles big" aria-hidden="true"></i>
+        <p>Upload a PDF to start asking questions, making notes, and practising MCQs.</p>
+      </div>
+
+      <!-- ASK -->
+      <div class="pane" id="pane-ask" role="tabpanel" aria-labelledby="tab-ask" hidden>
+        <div class="messages" id="messages" aria-live="polite">
+          <p class="hint" id="askHint">Ask anything about your PDF.</p>
+        </div>
+        <form class="composer" id="askForm">
+          <input type="text" id="questionInput" placeholder="What is backpropagation?" aria-label="Your question" autocomplete="off">
+          <button class="btn primary" type="submit" aria-label="Send"><i class="ti ti-send" aria-hidden="true"></i></button>
+        </form>
+      </div>
+
+      <!-- NOTES -->
+      <div class="pane" id="pane-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+        <div class="scroll" id="notesOut"><p class="hint">Short exam notes appear here.</p></div>
+        <p class="error" id="notesError" role="alert"></p>
+        <div class="actions">
+          <button class="btn primary grow" id="notesBtn" type="button"><i class="ti ti-sparkles" aria-hidden="true"></i> Generate notes</button>
+          <button class="btn" id="copyBtn" type="button" aria-label="Copy notes"><i class="ti ti-copy" aria-hidden="true"></i></button>
+          <button class="btn" id="downloadBtn" type="button" aria-label="Download notes"><i class="ti ti-download" aria-hidden="true"></i></button>
+        </div>
+      </div>
+
+      <!-- MCQ -->
+      <div class="pane" id="pane-mcq" role="tabpanel" aria-labelledby="tab-mcq" hidden>
+        <div class="source">
+          <span class="source-label" id="srcLabel">Questions from</span>
+          <div class="seg" role="group" aria-labelledby="srcLabel">
+            <button class="seg-btn active" type="button" data-source="notes" aria-pressed="true">My notes</button>
+            <button class="seg-btn" type="button" data-source="pdf" aria-pressed="false">PDF pages</button>
+          </div>
+        </div>
+        <p class="hint source-note" id="mcqSourceNote"></p>
+        <div class="scroll" id="mcqOut"><p class="hint">Practice questions appear here. AI-generated, so verify answers with your notes.</p></div>
+        <p class="error" id="mcqError" role="alert"></p>
+        <div class="actions">
+          <span class="score" id="score"></span>
+          <button class="btn primary grow" id="mcqBtn" type="button"><i class="ti ti-sparkles" aria-hidden="true"></i> Generate MCQs</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
