@@ -7,6 +7,7 @@ const fileInput = $("fileInput");
 const dropzone = $("dropzone");
 const pdfFrame = $("pdfFrame");
 const uploadStatus = $("uploadStatus");
+const askHint = $("askHint"); // kept here because it leaves the page after the first question
 
 let docId = null;         // id of the uploaded PDF (given by the backend)
 let pdfUrl = null;        // temporary browser URL to show the PDF on the left
@@ -172,7 +173,7 @@ async function uploadPdf(file) {
 
 // Clear old answers, notes and quiz when a new PDF is uploaded.
 function resetPanels() {
-  $("messages").replaceChildren($("askHint"));
+  $("messages").replaceChildren(askHint);
   $("notesOut").replaceChildren(make("p", "hint", "Short exam notes appear here."));
   $("mcqOut").replaceChildren(make("p", "hint", MCQ_HINT));
   $("notesError").textContent = "";
@@ -196,8 +197,7 @@ $("askForm").addEventListener("submit", async (e) => {
   if (!question) return;
 
   const box = $("messages");
-  const hint = $("askHint");
-  if (hint.isConnected) hint.remove();
+  askHint.remove();
   box.append(make("div", "bubble user", question));
   const waiting = make("div", "bubble ai wait", "Thinking…");
   box.append(waiting);
